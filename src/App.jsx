@@ -18,6 +18,7 @@ import CustomerConnections from './components/CustomerConnections'
 import VanyaJourney from './components/VanyaJourney'
 import CommunityStallRequest from './components/CommunityStallRequest'
 import GoogleReviews from './components/GoogleReviews'
+import VanyaLeafFlight from './components/VanyaLeafFlight'
 
 
 export default function App() {
@@ -34,6 +35,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen font-body">
+      <VanyaLeafFlight />
+      
       <Helmet>
         <title>
           Vanya Eco Products | Authentic Wayanad Spices, Masalas & Export Quality Kerala Products

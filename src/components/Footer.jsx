@@ -184,6 +184,7 @@ export default function Footer() {
               <img
                 src="/assets/logo.png"
                 alt="Vanya Eco Products"
+                data-vanya-footer-logo
                 className="h-20 w-auto rounded-xl object-contain"
                 width="180"
                 height="80"

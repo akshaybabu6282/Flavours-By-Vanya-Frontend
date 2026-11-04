@@ -103,6 +103,7 @@ export default function Header() {
           <img
             src="/assets/logo.png"
             alt="Vanya Eco Products"
+            data-vanya-logo
             className="h-14 w-auto rounded-2xl object-contain md:h-16"
           />
         </Link>
@@ -129,9 +130,8 @@ export default function Header() {
 
               <span
                 aria-hidden="true"
-                className={`text-[10px] transition-transform duration-200 ${
-                  openDropdown ? 'rotate-180' : ''
-                }`}
+                className={`text-[10px] transition-transform duration-200 ${openDropdown ? 'rotate-180' : ''
+                  }`}
               >
                 ▼
               </span>
@@ -259,9 +259,8 @@ export default function Header() {
 
                 <span
                   aria-hidden="true"
-                  className={`text-xs transition-transform duration-200 ${
-                    openDropdown ? 'rotate-180' : ''
-                  }`}
+                  className={`text-xs transition-transform duration-200 ${openDropdown ? 'rotate-180' : ''
+                    }`}
                 >
                   ▼
                 </span>
@@ -269,11 +268,10 @@ export default function Header() {
 
               <div
                 id="mobile-products-menu"
-                className={`grid overflow-hidden transition-all duration-300 ${
-                  openDropdown
+                className={`grid overflow-hidden transition-all duration-300 ${openDropdown
                     ? 'grid-rows-[1fr] opacity-100'
                     : 'grid-rows-[0fr] opacity-0'
-                }`}
+                  }`}
               >
                 <div className="min-h-0">
                   <div className="mb-3 overflow-hidden rounded-xl border border-white/10 bg-white/[0.04]">
