@@ -3,38 +3,31 @@ import React, {
   useRef,
 } from 'react'
 
-function clamp(value, minimum, maximum) {
+function clamp(
+  value,
+  minimum,
+  maximum
+) {
   return Math.min(
     Math.max(value, minimum),
     maximum
   )
 }
 
-function mix(start, end, progress) {
-  return start + (end - start) * progress
-}
-
-function getLandingX({
-  bounds,
-  leafWidth,
-  side,
-  viewportWidth,
-}) {
-  const preferredX =
-    side === 'right'
-      ? bounds.right + leafWidth * 0.72
-      : bounds.left - leafWidth * 0.72
-
-  return clamp(
-    preferredX,
-    leafWidth * 0.65,
-    viewportWidth - leafWidth * 0.65
+function mix(
+  start,
+  end,
+  progress
+) {
+  return (
+    start +
+    (end - start) * progress
   )
 }
 
-function getLeafSource(heading) {
+function getLeafSource(element) {
   const colour = window
-    .getComputedStyle(heading)
+    .getComputedStyle(element)
     .color
 
   const channels =
@@ -60,15 +53,66 @@ function getLeafSource(heading) {
     : '/assets/vanya-leaf-mark.png'
 }
 
+function getDesktopLandingX({
+  bounds,
+  containerWidth,
+  side,
+  viewportWidth,
+}) {
+  const preferredX =
+    side === 'right'
+      ? bounds.right +
+        containerWidth * 0.52
+      : bounds.left -
+        containerWidth * 0.52
+
+  return clamp(
+    preferredX,
+    containerWidth / 2 + 6,
+    viewportWidth -
+      containerWidth / 2 -
+      6
+  )
+}
+
+function getFooterPosition({
+  footerLogo,
+  mobile,
+}) {
+  const bounds =
+    footerLogo.getBoundingClientRect()
+
+  return {
+    x:
+      bounds.left +
+      bounds.width * 0.19,
+
+    y:
+      bounds.top +
+      bounds.height * 0.4,
+
+    rotation: 0,
+
+    scale:
+      mobile ? 0.86 : 0.82,
+  }
+}
+
 export default function VanyaLeafFlight() {
-  const leafRef = useRef(null)
+  const leafButtonRef = useRef(null)
+  const leafImageRef = useRef(null)
 
   useEffect(() => {
-    const leaf = leafRef.current
+    const leafButton =
+      leafButtonRef.current
 
-    const logo = document.querySelector(
-      '[data-vanya-logo]'
-    )
+    const leafImage =
+      leafImageRef.current
+
+    const headerLogo =
+      document.querySelector(
+        '[data-vanya-logo]'
+      )
 
     const footerLogo =
       document.querySelector(
@@ -81,8 +125,9 @@ export default function VanyaLeafFlight() {
       )
 
     if (
-      !leaf ||
-      !logo ||
+      !leafButton ||
+      !leafImage ||
+      !headerLogo ||
       !footerLogo
     ) {
       return undefined
@@ -91,22 +136,41 @@ export default function VanyaLeafFlight() {
     let animationFrame = null
     let layout = null
 
-    const getSectionHeadings = () =>
-      Array.from(
+    const findSectionHeadings = () => {
+      const sections = Array.from(
         document.querySelectorAll(
           'main > section'
         )
       )
-        .map((section) =>
-          section.querySelector(
-            'h2, h3'
-          )
-        )
-        .filter(Boolean)
+
+      return sections.flatMap(
+        (section) => {
+          const mainHeadings =
+            Array.from(
+              section.querySelectorAll(
+                'h2'
+              )
+            )
+
+          if (
+            mainHeadings.length > 0
+          ) {
+            return mainHeadings
+          }
+
+          const fallbackHeading =
+            section.querySelector('h3')
+
+          return fallbackHeading
+            ? [fallbackHeading]
+            : []
+        }
+      )
+    }
 
     const measureLayout = () => {
       const headings =
-        getSectionHeadings()
+        findSectionHeadings()
 
       if (
         headings.length === 0
@@ -115,75 +179,87 @@ export default function VanyaLeafFlight() {
         return
       }
 
-      const logoBounds =
-        logo.getBoundingClientRect()
-
       const mobile =
         window.innerWidth < 640
-
-      const leafWidth =
-        mobile ? 28 : 44
-
-      const viewportHeight =
-        window.innerHeight
 
       const viewportWidth =
         window.innerWidth
 
-      const stops =
-        headings.map(
-          (heading, index) => {
-            const bounds =
-              heading
-                .getBoundingClientRect()
+      const viewportHeight =
+        window.innerHeight
 
-            const documentTop =
-              bounds.top +
-              window.scrollY
+      const containerWidth =
+        mobile ? 48 : 60
 
-            const side =
-              index % 2 === 0
-                ? 'right'
-                : 'left'
+      const headerLogoBounds =
+        headerLogo
+          .getBoundingClientRect()
 
-            const arrivalScroll =
-              Math.max(
-                documentTop -
-                  viewportHeight *
-                    0.46,
-                1
-              )
+      const stops = headings.map(
+        (heading, index) => {
+          const bounds =
+            heading
+              .getBoundingClientRect()
 
-            return {
-              heading,
-              side,
+          const documentTop =
+            bounds.top +
+            window.scrollY
 
-              leafSource:
-                getLeafSource(
-                  heading
-                ),
+          const side =
+            index % 2 === 0
+              ? 'right'
+              : 'left'
 
-              documentTop,
+          const arrivalScroll =
+            Math.max(
+              documentTop -
+                viewportHeight * 0.46,
+              1
+            )
 
-              centerOffset:
-                bounds.height * 0.5,
+          /*
+           * The clickable container can sit
+           * partly outside the phone screen.
+           * The visible leaf remains inside
+           * while staying away from text.
+           */
+          const mobileX =
+            side === 'right'
+              ? viewportWidth - 14
+              : 14
 
-              x: getLandingX({
-                bounds,
-                leafWidth,
-                side,
-                viewportWidth,
-              }),
+          return {
+            element: heading,
 
-              arrivalScroll,
-            }
+            leafSource:
+              getLeafSource(heading),
+
+            documentTop,
+
+            /*
+             * The mobile leaf lands above
+             * the main heading and eyebrow.
+             */
+            centerOffset:
+              mobile
+                ? -68
+                : bounds.height * 0.5,
+
+            x:
+              mobile
+                ? mobileX
+                : getDesktopLandingX({
+                    bounds,
+                    containerWidth,
+                    side,
+                    viewportWidth,
+                  }),
+
+            arrivalScroll,
           }
-        )
+        }
+      )
 
-      /*
-       * Add the footer logo as the final
-       * destination.
-       */
       const footerBounds =
         footerLogo
           .getBoundingClientRect()
@@ -192,9 +268,11 @@ export default function VanyaLeafFlight() {
         footerBounds.top +
         window.scrollY
 
+      const previousStop =
+        stops[stops.length - 1]
+
       stops.push({
-        heading: footerLogo,
-        side: 'footer',
+        element: footerLogo,
 
         leafSource:
           '/assets/vanya-leaf-mark.png',
@@ -214,7 +292,7 @@ export default function VanyaLeafFlight() {
             footerDocumentTop -
               viewportHeight * 0.46,
 
-            stops.at(-1)
+            previousStop
               .arrivalScroll + 1
           ),
 
@@ -230,33 +308,36 @@ export default function VanyaLeafFlight() {
             nextStop
               ? mix(
                   stop.arrivalScroll,
-                  nextStop
-                    .arrivalScroll,
-                  0.34
+                  nextStop.arrivalScroll,
+                  mobile ? 0.28 : 0.34
                 )
               : Number
                   .POSITIVE_INFINITY
         }
       )
 
+      const measuredStartY =
+        headerLogoBounds.top +
+        headerLogoBounds.height * 0.4
+
       layout = {
+        mobile,
+
         startX:
-          logoBounds.left +
-          logoBounds.width * 0.19,
+          headerLogoBounds.left +
+          headerLogoBounds.width * 0.19,
 
         startY:
-          logoBounds.top +
-          logoBounds.height * 0.4,
+          Math.max(
+            mobile ? 30 : 36,
+            measuredStartY
+          ),
 
-        viewportHeight,
-        mobile,
         stops,
       }
     }
 
-    const getLandingY = (
-      stop
-    ) =>
+    const getLandingY = (stop) =>
       stop.documentTop -
       stop.arrivalScroll +
       stop.centerOffset
@@ -273,7 +354,11 @@ export default function VanyaLeafFlight() {
         stop.centerOffset,
 
       rotation: 0,
-      scale: 0.82,
+
+      scale:
+        layout.mobile
+          ? 0.86
+          : 0.82,
     })
 
     const positionDuringFlight = ({
@@ -294,8 +379,8 @@ export default function VanyaLeafFlight() {
       const movementAmount =
         mobile
           ? firstFlight
-            ? 34
-            : 24
+            ? 24
+            : 15
           : firstFlight
             ? 95
             : 68
@@ -323,11 +408,12 @@ export default function VanyaLeafFlight() {
           ) +
           sideMovement,
 
-        y: mix(
-          fromY,
-          toY,
-          progress
-        ),
+        y:
+          mix(
+            fromY,
+            toY,
+            progress
+          ),
 
         rotation:
           Math.sin(
@@ -342,17 +428,23 @@ export default function VanyaLeafFlight() {
           ),
 
         scale:
-          firstFlight
+          mobile
             ? mix(
-                0.72,
-                1,
-                progress
-              )
-            : mix(
                 0.82,
                 0.9,
                 progress
-              ),
+              )
+            : firstFlight
+              ? mix(
+                  0.72,
+                  1,
+                  progress
+                )
+              : mix(
+                  0.82,
+                  0.9,
+                  progress
+                ),
       }
     }
 
@@ -363,29 +455,32 @@ export default function VanyaLeafFlight() {
         !layout ||
         reducedMotionQuery.matches
       ) {
-        leaf.style.opacity = '0'
+        leafButton.style.opacity =
+          '0'
+
         return
       }
 
-      const { stops } = layout
-      const scroll = window.scrollY
+      const scroll =
+        window.scrollY
+
+      const { stops } =
+        layout
 
       const firstStop =
         stops[0]
 
       const lastStop =
-        stops[
-          stops.length - 1
-        ]
+        stops[stops.length - 1]
 
-      let position
+      let position = null
       let opacity = 1
 
       let leafSource =
         firstStop.leafSource
 
       /*
-       * Initial flight from navbar.
+       * Initial flight from the navbar.
        */
       if (
         scroll <
@@ -393,8 +488,7 @@ export default function VanyaLeafFlight() {
       ) {
         const progress = clamp(
           scroll /
-            firstStop
-              .arrivalScroll,
+            firstStop.arrivalScroll,
           0,
           1
         )
@@ -431,59 +525,47 @@ export default function VanyaLeafFlight() {
       }
 
       /*
-       * Footer landing and merge.
+       * Final footer landing.
        */
       else if (
         scroll >=
         lastStop.arrivalScroll
       ) {
         position =
-          positionAtStop(
-            lastStop,
-            scroll
-          )
+          getFooterPosition({
+            footerLogo,
+            mobile:
+              layout.mobile,
+          })
 
         leafSource =
           lastStop.leafSource
 
-        if (lastStop.isFooter) {
-          const mergeProgress =
-            clamp(
-              (
-                scroll -
-                lastStop
-                  .arrivalScroll
-              ) / 110,
-              0,
-              1
-            )
+        const mergeProgress =
+          clamp(
+            (
+              scroll -
+              lastStop.arrivalScroll
+            ) / 150,
+            0,
+            1
+          )
 
-          opacity =
-            1 - mergeProgress
+        opacity =
+          1 - mergeProgress
 
-          position.scale =
-            mix(
-              0.82,
-              0.56,
-              mergeProgress
-            )
-        } else {
-          const lastHeadingBounds =
-            lastStop.heading
-              .getBoundingClientRect()
-
-          opacity =
-            lastHeadingBounds.bottom >
-              88 &&
-            lastHeadingBounds.top <
-              layout.viewportHeight
-              ? 1
-              : 0
-        }
+        position.scale =
+          mix(
+            layout.mobile
+              ? 0.86
+              : 0.82,
+            0.56,
+            mergeProgress
+          )
       }
 
       /*
-       * All middle landings and flights.
+       * Middle landings and flights.
        */
       else {
         for (
@@ -527,30 +609,51 @@ export default function VanyaLeafFlight() {
               nextStop
                 .arrivalScroll
           ) {
+            const flightLength =
+              nextStop.arrivalScroll -
+              currentStop
+                .departureScroll
+
             const progress =
-              clamp(
-                (
-                  scroll -
-                  currentStop
-                    .departureScroll
-                ) /
-                  (
-                    nextStop
-                      .arrivalScroll -
-                    currentStop
-                      .departureScroll
-                  ),
-                0,
-                1
-              )
+              flightLength > 0
+                ? clamp(
+                    (
+                      scroll -
+                      currentStop
+                        .departureScroll
+                    ) /
+                      flightLength,
+                    0,
+                    1
+                  )
+                : 1
 
             const departureY =
-              currentStop
-                .documentTop -
+              currentStop.documentTop -
               currentStop
                 .departureScroll +
-              currentStop
-                .centerOffset
+              currentStop.centerOffset
+
+            let targetX =
+              nextStop.x
+
+            let targetY =
+              getLandingY(nextStop)
+
+            if (nextStop.isFooter) {
+              const footerPosition =
+                getFooterPosition({
+                  footerLogo,
+                  mobile:
+                    layout.mobile,
+                })
+
+              targetX =
+                footerPosition.x
+
+              targetY =
+                footerPosition.y
+            }
 
             position =
               positionDuringFlight({
@@ -561,12 +664,10 @@ export default function VanyaLeafFlight() {
                   departureY,
 
                 toX:
-                  nextStop.x,
+                  targetX,
 
                 toY:
-                  getLandingY(
-                    nextStop
-                  ),
+                  targetY,
 
                 progress,
 
@@ -587,24 +688,27 @@ export default function VanyaLeafFlight() {
       }
 
       if (!position) {
-        leaf.style.opacity = '0'
+        leafButton.style.opacity =
+          '0'
+
         return
       }
 
       if (
-        leaf.dataset.source !==
+        leafImage.dataset.source !==
         leafSource
       ) {
-        leaf.src = leafSource
+        leafImage.src =
+          leafSource
 
-        leaf.dataset.source =
+        leafImage.dataset.source =
           leafSource
       }
 
-      leaf.style.opacity =
+      leafButton.style.opacity =
         String(opacity)
 
-      leaf.style.transform =
+      leafButton.style.transform =
         `translate3d(${position.x}px, ${position.y}px, 0) ` +
         'translate(-50%, -50%) ' +
         `rotate(${position.rotation}deg) ` +
@@ -624,14 +728,29 @@ export default function VanyaLeafFlight() {
         )
     }
 
-    const handleLayoutChange =
-      () => {
-        measureLayout()
-        requestUpdate()
-      }
+    const handleLayoutChange = () => {
+      measureLayout()
+      requestUpdate()
+    }
+
+    const resizeObserver =
+      typeof ResizeObserver !==
+      'undefined'
+        ? new ResizeObserver(
+            handleLayoutChange
+          )
+        : null
 
     measureLayout()
     updateLeaf()
+
+    resizeObserver?.observe(
+      document.body
+    )
+
+    resizeObserver?.observe(
+      footerLogo
+    )
 
     window.addEventListener(
       'scroll',
@@ -662,6 +781,8 @@ export default function VanyaLeafFlight() {
     )
 
     return () => {
+      resizeObserver?.disconnect()
+
       window.removeEventListener(
         'scroll',
         requestUpdate
@@ -686,21 +807,38 @@ export default function VanyaLeafFlight() {
       if (
         animationFrame !== null
       ) {
-        window
-          .cancelAnimationFrame(
-            animationFrame
-          )
+        window.cancelAnimationFrame(
+          animationFrame
+        )
       }
     }
   }, [])
 
+  const openAskVanya = () => {
+    window.dispatchEvent(
+      new CustomEvent(
+        'open-ask-vanya'
+      )
+    )
+  }
+
   return (
-    <img
-      ref={leafRef}
-      src="/assets/vanya-leaf-mark.png"
-      alt=""
-      aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[60] h-auto w-7 select-none opacity-0 drop-shadow-[0_4px_10px_rgba(0,0,0,0.5)] will-change-transform sm:w-9 lg:w-11"
-    />
+    <button
+      ref={leafButtonRef}
+      type="button"
+      onClick={openAskVanya}
+      data-vanya-flying-leaf
+      aria-label="Open Ask Vanya guided assistant"
+      title="Ask Vanya"
+      className="fixed left-0 top-0 z-[60] flex h-12 w-12 items-center justify-center overflow-visible rounded-full bg-transparent p-0 opacity-0 outline-none will-change-transform focus-visible:ring-2 focus-visible:ring-green-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:h-[54px] sm:w-[54px] lg:h-[60px] lg:w-[60px]"
+    >
+      <img
+        ref={leafImageRef}
+        src="/assets/vanya-leaf-mark.png"
+        alt=""
+        aria-hidden="true"
+        className="h-auto w-8 select-none object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.5)] sm:w-9 lg:w-11"
+      />
+    </button>
   )
 }
