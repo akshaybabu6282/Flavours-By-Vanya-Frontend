@@ -1,11 +1,79 @@
 import React from 'react'
-import { ArrowUpRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
+
+import {
+  ArrowUpRight,
+} from 'lucide-react'
+
+import {
+  Link,
+} from 'react-router-dom'
+
 import useInView from '../hooks/useInView'
 
-export default function ProductCard({ product }) {
+import {
+  formatPrice,
+  getPrimaryVariant,
+  getProductPricing,
+  SALE_MODES,
+} from '../data/pricing'
+
+export default function ProductCard({
+  product,
+}) {
   const [ref, inView] = useInView()
-  const hasBackImage = Boolean(product.imageBack)
+
+  const hasBackImage = Boolean(
+    product.imageBack
+  )
+
+  const pricing = getProductPricing(
+    product.slug
+  )
+
+  const primaryVariant =
+    getPrimaryVariant(pricing)
+
+  const commerceLine = (() => {
+    if (!pricing) return null
+
+    if (
+      pricing.saleMode ===
+      SALE_MODES.UNAVAILABLE
+    ) {
+      return {
+        title: 'Currently unavailable',
+        detail:
+          'Ask about future availability',
+        tone: 'amber',
+      }
+    }
+
+    if (
+      pricing.saleMode ===
+      SALE_MODES.BULK_ENQUIRY
+    ) {
+      return {
+        title: 'Bulk enquiries',
+        detail:
+          'Retail quantities on enquiry',
+        tone: 'green',
+      }
+    }
+
+    if (!primaryVariant) return null
+
+    return {
+      title: `${
+        primaryVariant.label
+      } · ${formatPrice(
+        primaryVariant.amount,
+        primaryVariant.currency
+      )}`,
+      detail:
+        'GST included · Bulk supply available',
+      tone: 'green',
+    }
+  })()
 
   return (
     <article
@@ -27,7 +95,9 @@ export default function ProductCard({ product }) {
             src={product.imageFront}
             alt={`${product.name} front`}
             className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 group-hover:scale-[1.03] motion-reduce:transition-none ${
-              hasBackImage ? 'group-hover:opacity-0' : ''
+              hasBackImage
+                ? 'group-hover:opacity-0'
+                : ''
             }`}
             loading="lazy"
             decoding="async"
@@ -54,7 +124,8 @@ export default function ProductCard({ product }) {
           <h3
             className="text-lg font-bold leading-snug text-white transition-colors duration-300 group-hover:text-green-400 sm:text-xl"
             style={{
-              fontFamily: '"Raleway", sans-serif',
+              fontFamily:
+                '"Raleway", sans-serif',
             }}
           >
             {product.name}
@@ -63,20 +134,55 @@ export default function ProductCard({ product }) {
           <p
             className="mt-2 min-h-[4.5rem] overflow-hidden text-sm leading-6 text-gray-400"
             style={{
-              fontFamily: '"Roboto", sans-serif',
+              fontFamily:
+                '"Roboto", sans-serif',
               display: '-webkit-box',
               WebkitLineClamp: 3,
-              WebkitBoxOrient: 'vertical',
+              WebkitBoxOrient:
+                'vertical',
             }}
           >
-            {product.shortDescriptionForHomePage}
+            {
+              product.shortDescriptionForHomePage
+            }
           </p>
+
+          {commerceLine && (
+            <div
+              className={`mt-4 rounded-xl border px-3.5 py-3 ${
+                commerceLine.tone ===
+                'amber'
+                  ? 'border-amber-400/20 bg-amber-300/[0.07]'
+                  : 'border-green-400/15 bg-green-400/[0.06]'
+              }`}
+              style={{
+                fontFamily:
+                  '"Roboto", sans-serif',
+              }}
+            >
+              <p
+                className={`text-sm font-bold ${
+                  commerceLine.tone ===
+                  'amber'
+                    ? 'text-amber-300'
+                    : 'text-green-300'
+                }`}
+              >
+                {commerceLine.title}
+              </p>
+
+              <p className="mt-0.5 text-xs leading-5 text-gray-400">
+                {commerceLine.detail}
+              </p>
+            </div>
+          )}
 
           <div className="mt-auto flex items-center justify-between border-t border-white/[0.08] pt-4">
             <span
               className="text-sm font-semibold text-green-400"
               style={{
-                fontFamily: '"Roboto", sans-serif',
+                fontFamily:
+                  '"Roboto", sans-serif',
               }}
             >
               View Product

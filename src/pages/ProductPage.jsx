@@ -24,12 +24,14 @@ import Footer from '../components/Footer'
 import Gallery from '../components/Gallery'
 import ProductFAQ from '../components/ProductFAQ'
 import ProductInformation from '../components/ProductInformation'
+import ProductPurchasePanel from '../components/ProductPurchasePanel'
 import ProductStructuredData from '../components/ProductStructuredData'
 import RelatedProducts from '../components/RelatedProducts'
 import WhatsAppFloating from '../components/WhatsAppFloating'
 
 import { products } from '../data/products'
 import { getProductInformation } from '../data/productInformation'
+import { getProductPricing } from '../data/pricing'
 import { productSeo } from '../utils/productSeo'
 
 import NotFoundPage from './NotFoundPage'
@@ -84,6 +86,10 @@ export default function ProductPage() {
     product.slug
   )
 
+  const pricing = getProductPricing(
+    product.slug
+  )
+
   const seo = productSeo(product)
 
   const seoImagePath =
@@ -93,11 +99,10 @@ export default function ProductPage() {
     seoImagePath
   )
     ? seoImagePath
-    : `https://www.vanyaecoproducts.in${
-        seoImagePath.startsWith('/')
-          ? seoImagePath
-          : `/${seoImagePath}`
-      }`
+    : `https://www.vanyaecoproducts.in${seoImagePath.startsWith('/')
+      ? seoImagePath
+      : `/${seoImagePath}`
+    }`
 
   const selectedImage =
     selectedSide === 'back' && product.imageBack
@@ -250,11 +255,10 @@ Thank you.`
                     <img
                       key={selectedImage}
                       src={selectedImage}
-                      alt={`${product.name} ${
-                        selectedSide === 'front'
+                      alt={`${product.name} ${selectedSide === 'front'
                           ? 'front'
                           : 'back'
-                      } view`}
+                        } view`}
                       className="h-full w-full object-contain p-2 sm:p-4"
                       fetchPriority="high"
                       decoding="async"
@@ -276,11 +280,10 @@ Thank you.`
                       aria-pressed={
                         selectedSide === 'front'
                       }
-                      className={`flex items-center gap-3 rounded-xl border p-2 text-left transition ${
-                        selectedSide === 'front'
+                      className={`flex items-center gap-3 rounded-xl border p-2 text-left transition ${selectedSide === 'front'
                           ? 'border-[#39734d] bg-[#eef5ef] shadow-sm'
                           : 'border-black/10 bg-white/60 hover:border-[#39734d]/40 hover:bg-white'
-                      }`}
+                        }`}
                     >
                       <span className="h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-[#eee8dc]">
                         <img
@@ -306,11 +309,10 @@ Thank you.`
                         aria-pressed={
                           selectedSide === 'back'
                         }
-                        className={`flex items-center gap-3 rounded-xl border p-2 text-left transition ${
-                          selectedSide === 'back'
+                        className={`flex items-center gap-3 rounded-xl border p-2 text-left transition ${selectedSide === 'back'
                             ? 'border-[#39734d] bg-[#eef5ef] shadow-sm'
                             : 'border-black/10 bg-white/60 hover:border-[#39734d]/40 hover:bg-white'
-                        }`}
+                          }`}
                       >
                         <span className="h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-[#eee8dc]">
                           <img
@@ -384,56 +386,21 @@ Thank you.`
                 ))}
               </div>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a
-                  href={`https://wa.me/917907662508?text=${whatsappMessage}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#23763c] px-6 py-3 font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#195f30]"
-                  style={{
-                    fontFamily:
-                      '"Roboto", sans-serif',
-                  }}
-                >
-                  <MessageCircle
-                    aria-hidden="true"
-                    className="h-5 w-5"
-                  />
-
-                  Order on WhatsApp
-                </a>
-
-                <a
-                  href={`mailto:business@vanyaecoproducts.in?subject=${bulkEmailSubject}&body=${bulkEmailBody}`}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[#285c3a]/25 bg-white/65 px-6 py-3 font-semibold text-[#23452f] transition hover:-translate-y-0.5 hover:bg-white"
-                  style={{
-                    fontFamily:
-                      '"Roboto", sans-serif',
-                  }}
-                >
-                  <Mail
-                    aria-hidden="true"
-                    className="h-5 w-5"
-                  />
-
-                  Bulk / Export Enquiry
-                </a>
-              </div>
-
-              <p
-                className="mt-4 text-sm leading-6 text-[#6e786f]"
+              <div
+                className="mt-8 rounded-[1.75rem] border border-[#285c3a]/10 bg-[#f8faf6]/90 p-4 shadow-[0_18px_55px_rgba(31,56,39,0.09)] backdrop-blur-sm sm:p-6"
                 style={{
                   fontFamily: '"Roboto", sans-serif',
                 }}
               >
-                Contact us directly for current
-                availability and ordering assistance.
-              </p>
+                <ProductPurchasePanel
+                  product={product}
+                  pricing={pricing}
+                />
+              </div>
             </div>
           </div>
         </div>
       </section>
-
       {/* About product */}
       <section className="bg-[#fffdf8] py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-[0.34fr_0.66fr] lg:gap-16 lg:px-8">
@@ -484,11 +451,10 @@ Thank you.`
                 .map((paragraph, index) => (
                   <p
                     key={index}
-                    className={`leading-8 text-[#566159] ${
-                      index === 0
+                    className={`leading-8 text-[#566159] ${index === 0
                         ? 'text-lg font-medium text-[#34433a] sm:text-xl'
                         : 'text-base sm:text-lg'
-                    }`}
+                      }`}
                     style={{
                       fontFamily:
                         '"Roboto", sans-serif',
@@ -507,82 +473,82 @@ Thank you.`
       {/* What makes it special */}
       {product.descriptionSections?.length >
         0 && (
-        <section className="bg-[#edf1eb] py-16 sm:py-20">
-          <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-3xl text-center">
-              <p
-                className="text-xs font-bold uppercase tracking-[0.25em] text-[#39734d]"
-                style={{
-                  fontFamily:
-                    '"Roboto", sans-serif',
-                }}
-              >
-                Product details
-              </p>
+          <section className="bg-[#edf1eb] py-16 sm:py-20">
+            <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+              <div className="mx-auto max-w-3xl text-center">
+                <p
+                  className="text-xs font-bold uppercase tracking-[0.25em] text-[#39734d]"
+                  style={{
+                    fontFamily:
+                      '"Roboto", sans-serif',
+                  }}
+                >
+                  Product details
+                </p>
 
-              <h2
-                className="mt-3 text-3xl font-extrabold text-[#18251c] sm:text-4xl"
-                style={{
-                  fontFamily:
-                    '"Raleway", sans-serif',
-                }}
-              >
-                What Makes It Special
-              </h2>
+                <h2
+                  className="mt-3 text-3xl font-extrabold text-[#18251c] sm:text-4xl"
+                  style={{
+                    fontFamily:
+                      '"Raleway", sans-serif',
+                  }}
+                >
+                  What Makes It Special
+                </h2>
+              </div>
+
+              <div className="mt-10 grid gap-6 md:grid-cols-3">
+                {product.descriptionSections.map(
+                  (card, index) => (
+                    <article
+                      key={`${card.title}-${index}`}
+                      className="group overflow-hidden rounded-2xl border border-[#285c3a]/10 bg-[#fffdf8] shadow-[0_14px_40px_rgba(32,53,38,0.08)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(32,53,38,0.14)]"
+                    >
+                      <div className="relative h-52 overflow-hidden">
+                        <img
+                          src={card.image}
+                          alt={card.title}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                        />
+
+                        <span className="absolute left-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#183b27] text-sm font-bold text-white shadow-lg">
+                          {String(index + 1).padStart(
+                            2,
+                            '0'
+                          )}
+                        </span>
+                      </div>
+
+                      <div className="p-6">
+                        <h3
+                          className="text-xl font-bold text-[#1b2c20]"
+                          style={{
+                            fontFamily:
+                              '"Merriweather", serif',
+                          }}
+                        >
+                          {card.title}
+                        </h3>
+
+                        <p
+                          className="mt-3 text-sm leading-7 text-[#667168] sm:text-base"
+                          style={{
+                            fontFamily:
+                              '"Roboto", sans-serif',
+                          }}
+                        >
+                          {card.text}
+                        </p>
+                      </div>
+                    </article>
+                  )
+                )}
+              </div>
             </div>
-
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
-              {product.descriptionSections.map(
-                (card, index) => (
-                  <article
-                    key={`${card.title}-${index}`}
-                    className="group overflow-hidden rounded-2xl border border-[#285c3a]/10 bg-[#fffdf8] shadow-[0_14px_40px_rgba(32,53,38,0.08)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(32,53,38,0.14)]"
-                  >
-                    <div className="relative h-52 overflow-hidden">
-                      <img
-                        src={card.image}
-                        alt={card.title}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                      />
-
-                      <span className="absolute left-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#183b27] text-sm font-bold text-white shadow-lg">
-                        {String(index + 1).padStart(
-                          2,
-                          '0'
-                        )}
-                      </span>
-                    </div>
-
-                    <div className="p-6">
-                      <h3
-                        className="text-xl font-bold text-[#1b2c20]"
-                        style={{
-                          fontFamily:
-                            '"Merriweather", serif',
-                        }}
-                      >
-                        {card.title}
-                      </h3>
-
-                      <p
-                        className="mt-3 text-sm leading-7 text-[#667168] sm:text-base"
-                        style={{
-                          fontFamily:
-                            '"Roboto", sans-serif',
-                        }}
-                      >
-                        {card.text}
-                      </p>
-                    </div>
-                  </article>
-                )
-              )}
-            </div>
-          </div>
-        </section>
-      )}
+          </section>
+        )}
 
       <ProductInformation
         information={information}

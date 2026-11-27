@@ -4,6 +4,10 @@ import { fileURLToPath } from 'node:url'
 
 import { products } from '../src/data/products.js'
 import { blogs } from '../src/data/blogs.js'
+import {
+  getProductPricing,
+  SALE_MODES,
+} from '../src/data/pricing.js'
 import { productSeo } from '../src/utils/productSeo.js'
 
 const scriptDirectory = path.dirname(
@@ -56,10 +60,11 @@ function absoluteUrl(value) {
     return value
   }
 
-  return `${SITE_URL}${value.startsWith('/')
+  return `${SITE_URL}${
+    value.startsWith('/')
       ? value
       : `/${value}`
-    }`
+  }`
 }
 
 function replaceTitle(html, title) {
@@ -329,9 +334,7 @@ const productPages = products.map(
       `/product/${product.slug}`
 
     const seo = productSeo(product)
-
-    const description =
-      seo.description
+    const description = seo.description
 
     const image = absoluteUrl(
       product.imageBg ||
@@ -340,6 +343,35 @@ const productPages = products.map(
 
     const url =
       `${SITE_URL}${routePath}`
+
+    const pricing = getProductPricing(
+      product.slug
+    )
+
+    const offers =
+      pricing?.saleMode ===
+        SALE_MODES.RETAIL_AND_BULK
+        ? pricing.variants.map(
+            (variant) => ({
+              '@type': 'Offer',
+              sku: variant.id,
+              name:
+                `${product.name} ${variant.label}`,
+              url,
+              price: variant.amount,
+              priceCurrency:
+                variant.currency,
+              availability:
+                'https://schema.org/InStock',
+              itemCondition:
+                'https://schema.org/NewCondition',
+              seller: {
+                '@type': 'Organization',
+                name: 'Vanya Eco Products',
+              },
+            })
+          )
+        : undefined
 
     return {
       path: routePath,
@@ -361,6 +393,9 @@ const productPages = products.map(
           '@type': 'Brand',
           name: 'Vanya Eco Products',
         },
+        ...(offers?.length
+          ? { offers }
+          : {}),
       },
     }
   }
