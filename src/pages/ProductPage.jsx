@@ -23,8 +23,10 @@ import { Helmet } from 'react-helmet-async'
 import Footer from '../components/Footer'
 import Gallery from '../components/Gallery'
 import ProductFAQ from '../components/ProductFAQ'
+import ProductBreadcrumbs from '../components/ProductBreadcrumbs'
 import ProductInformation from '../components/ProductInformation'
 import ProductPurchasePanel from '../components/ProductPurchasePanel'
+import ProductRelatedArticles from '../components/ProductRelatedArticles'
 import ProductStructuredData from '../components/ProductStructuredData'
 import RelatedProducts from '../components/RelatedProducts'
 import WhatsAppFloating from '../components/WhatsAppFloating'
@@ -225,6 +227,9 @@ Thank you.`
         />
 
         <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <ProductBreadcrumbs
+            product={product}
+          />
           <button
             type="button"
             onClick={() => navigate(-1)}
@@ -256,8 +261,8 @@ Thank you.`
                       key={selectedImage}
                       src={selectedImage}
                       alt={`${product.name} ${selectedSide === 'front'
-                          ? 'front'
-                          : 'back'
+                        ? 'front'
+                        : 'back'
                         } view`}
                       className="h-full w-full object-contain p-2 sm:p-4"
                       fetchPriority="high"
@@ -281,8 +286,8 @@ Thank you.`
                         selectedSide === 'front'
                       }
                       className={`flex items-center gap-3 rounded-xl border p-2 text-left transition ${selectedSide === 'front'
-                          ? 'border-[#39734d] bg-[#eef5ef] shadow-sm'
-                          : 'border-black/10 bg-white/60 hover:border-[#39734d]/40 hover:bg-white'
+                        ? 'border-[#39734d] bg-[#eef5ef] shadow-sm'
+                        : 'border-black/10 bg-white/60 hover:border-[#39734d]/40 hover:bg-white'
                         }`}
                     >
                       <span className="h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-[#eee8dc]">
@@ -310,8 +315,8 @@ Thank you.`
                           selectedSide === 'back'
                         }
                         className={`flex items-center gap-3 rounded-xl border p-2 text-left transition ${selectedSide === 'back'
-                            ? 'border-[#39734d] bg-[#eef5ef] shadow-sm'
-                            : 'border-black/10 bg-white/60 hover:border-[#39734d]/40 hover:bg-white'
+                          ? 'border-[#39734d] bg-[#eef5ef] shadow-sm'
+                          : 'border-black/10 bg-white/60 hover:border-[#39734d]/40 hover:bg-white'
                           }`}
                       >
                         <span className="h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-[#eee8dc]">
@@ -452,8 +457,8 @@ Thank you.`
                   <p
                     key={index}
                     className={`leading-8 text-[#566159] ${index === 0
-                        ? 'text-lg font-medium text-[#34433a] sm:text-xl'
-                        : 'text-base sm:text-lg'
+                      ? 'text-lg font-medium text-[#34433a] sm:text-xl'
+                      : 'text-base sm:text-lg'
                       }`}
                     style={{
                       fontFamily:
@@ -632,6 +637,10 @@ Thank you.`
       )}
 
       <ProductFAQ faqs={product.faqs} />
+
+      <ProductRelatedArticles
+        product={product}
+      />
 
       <RelatedProducts
         currentProduct={product}

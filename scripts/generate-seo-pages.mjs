@@ -40,6 +40,42 @@ const SITE_URL =
 const DEFAULT_IMAGE =
   `${SITE_URL}/assets/og-image.png`
 
+const categoryDetails = {
+  Masala: {
+    name: 'Masalas',
+    path: '/#masalas',
+  },
+
+  'Raw Spice': {
+    name: 'Spices',
+    path: '/#raw-spices',
+  },
+
+  Beverage: {
+    name: 'Tea & Coffee',
+    path: '/#beverages',
+  },
+
+  'Nuts & Honey': {
+    name: 'Nuts & Honey',
+    path: '/#nutsHoney',
+  },
+
+  'Coconut Oil': {
+    name: 'Coconut Oils',
+    path: '/#coconut-oil',
+  },
+}
+
+const productAlternateNames = {
+  'vendha-velichenna-pure-virgin-coconut-oil-hot-pressed':
+    [
+      'Ventha Velichenna',
+      'Urukku Velichenna',
+      'Hot-Processed Virgin Coconut Oil',
+    ],
+}
+
 function escapeHtml(value = '') {
   return String(value)
     .replaceAll('&', '&amp;')
@@ -60,11 +96,10 @@ function absoluteUrl(value) {
     return value
   }
 
-  return `${SITE_URL}${
-    value.startsWith('/')
-      ? value
-      : `/${value}`
-  }`
+  return `${SITE_URL}${value.startsWith('/')
+    ? value
+    : `/${value}`
+    }`
 }
 
 function replaceTitle(html, title) {
@@ -348,29 +383,40 @@ const productPages = products.map(
       product.slug
     )
 
+    const category =
+      categoryDetails[product.category] || {
+        name: product.category,
+        path: '/',
+      }
+
+    const alternateNames =
+      productAlternateNames[
+      product.slug
+      ]
+
     const offers =
       pricing?.saleMode ===
         SALE_MODES.RETAIL_AND_BULK
         ? pricing.variants.map(
-            (variant) => ({
-              '@type': 'Offer',
-              sku: variant.id,
-              name:
-                `${product.name} ${variant.label}`,
-              url,
-              price: variant.amount,
-              priceCurrency:
-                variant.currency,
-              availability:
-                'https://schema.org/InStock',
-              itemCondition:
-                'https://schema.org/NewCondition',
-              seller: {
-                '@type': 'Organization',
-                name: 'Vanya Eco Products',
-              },
-            })
-          )
+          (variant) => ({
+            '@type': 'Offer',
+            sku: variant.id,
+            name:
+              `${product.name} ${variant.label}`,
+            url,
+            price: variant.amount,
+            priceCurrency:
+              variant.currency,
+            availability:
+              'https://schema.org/InStock',
+            itemCondition:
+              'https://schema.org/NewCondition',
+            seller: {
+              '@type': 'Organization',
+              name: 'Vanya Eco Products',
+            },
+          })
+        )
         : undefined
 
     return {
@@ -383,19 +429,64 @@ const productPages = products.map(
       structuredData: {
         '@context':
           'https://schema.org',
-        '@type': 'Product',
-        name: product.name,
-        description,
-        image,
-        url,
-        category: product.category,
-        brand: {
-          '@type': 'Brand',
-          name: 'Vanya Eco Products',
-        },
-        ...(offers?.length
-          ? { offers }
-          : {}),
+
+        '@graph': [
+          {
+            '@type': 'Product',
+            name: product.name,
+            ...(alternateNames?.length
+              ? {
+                alternateName:
+                  alternateNames,
+              }
+              : {}),
+            description,
+            image,
+            url,
+            category:
+              product.category,
+            brand: {
+              '@type': 'Brand',
+              name:
+                'Vanya Eco Products',
+            },
+            ...(offers?.length
+              ? { offers }
+              : {}),
+          },
+
+          {
+            '@type':
+              'BreadcrumbList',
+
+            itemListElement: [
+              {
+                '@type':
+                  'ListItem',
+                position: 1,
+                name: 'Home',
+                item: `${SITE_URL}/`,
+              },
+
+              {
+                '@type':
+                  'ListItem',
+                position: 2,
+                name: category.name,
+                item:
+                  `${SITE_URL}${category.path}`,
+              },
+
+              {
+                '@type':
+                  'ListItem',
+                position: 3,
+                name: product.name,
+                item: url,
+              },
+            ],
+          },
+        ],
       },
     }
   }

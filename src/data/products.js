@@ -2026,55 +2026,79 @@ export const products = [
     ]
   },
   {
-    "id": 62,
-    "name": "Vendha Velichenna – Pure Virgin Coconut Oil (Hot Pressed)",
-    "slug": "vendha-velichenna-pure-virgin-coconut-oil-hot-pressed",
-    "category": "Coconut Oil",
-    "imageFront": "/assets/coconut-hot-sourcing.webp",
-    "imageBack": "/assets/coconut-hot-sourcing.webp",
-    "imageBg": "/assets/coconut-hot.webp",
-    "description": "**Flavours by Vanya Vendha Velichenna – Pure Virgin Coconut Oil (Hot Pressed)** has a distinct roasted coconut aroma created by the traditional hot-process style. Vendha Velichenna – Pure Virgin Coconut Oil (Hot Pressed) is prepared as a versatile household oil with a clear focus on its production method, characteristic aroma and intended uses. Its character is presented through the qualities that matter in the kitchen: aroma, flavour, colour, texture, preparation and practical use.\n\nCoconuts are selected through trusted suppliers for suitability in the Vendha Velichenna preparation process. Vanya works with trusted growers, processors and suppliers according to the ingredient involved. Selection standards are matched to each product, with attention given to sound condition, characteristic aroma and suitability for the intended recipe or preparation. Sourcing arrangements may vary with crop, season, availability and production batch.\n\nThe coconut material is prepared using a controlled hot-process method, then the oil is filtered and packed hygienically. Batch-based preparation helps the team monitor aroma, colour, texture and overall condition before the product is sealed in food-grade packaging. Agricultural ingredients can show reasonable natural variation because crop, season and storage conditions influence colour, size, flavour and aroma. Careful handling and suitable packaging help preserve the product’s expected character until opening.\n\nIn the kitchen, Vendha Velichenna – Pure Virgin Coconut Oil (Hot Pressed) is suitable for traditional household applications and other uses stated on the product label. Start with the quantity appropriate for your recipe and adjust according to taste. Close the pack properly after use, use a clean and dry utensil, and store it in a cool, dry place away from direct sunlight, moisture and strong odours. For ingredients, allergen information and any product-specific directions, customers should refer to the current pack label or contact Vanya Eco Products before ordering.",
-    "shortDescriptionForHomePage": "Vendha Velichenna – Pure Virgin Coconut Oil (Hot Pressed) with a distinct roasted coconut aroma created by the traditional hot-process style, selected and packed for dependable everyday use.",
-    "shortDescription": "Vendha Velichenna – Pure Virgin Coconut Oil (Hot Pressed) offers a distinct roasted coconut aroma created by the traditional hot-process style. Carefully selected, processed as appropriate and packed for traditional household applications and other uses stated on the product label.",
-    "descriptionSections": [
-      {
-        "title": "Selection & Quality",
-        "text": "Coconuts are selected through trusted suppliers for suitability in the Vendha Velichenna preparation process. Supplier and growing region may differ according to the ingredient, crop and production batch. Selection is centred on sound condition, characteristic flavour and suitability for the finished product.",
-        "image": "/assets/coconut-hot-sourcing.webp"
-      },
-      {
-        "title": "Processing & Packaging",
-        "text": "The coconut material is prepared using a controlled hot-process method, then the oil is filtered and packed hygienically. The finished product is checked and sealed in food-grade packaging. Customers should keep the pack properly closed and protect it from heat, sunlight, moisture and contamination after opening.",
-        "image": "/assets/coconut-hot-processing.webp"
-      },
-      {
-        "title": "Taste & Uses",
-        "text": "Vendha Velichenna – Pure Virgin Coconut Oil (Hot Pressed) has a distinct roasted coconut aroma created by the traditional hot-process style. It can be used for traditional household applications and other uses stated on the product label. Quantity and preparation can be adjusted to personal taste and the requirements of each recipe.",
-        "image": "/assets/coconut-hot-benefits.webp"
-      }
-    ],
-    "sourcing": {
-      "farm": "Trusted growers, processors and ingredient suppliers",
-      "type": "Batch-based selection, processing and hygienic packing",
-      "harvestSeason": "Varies by ingredient, supplier, crop and production batch"
+  "id": 62,
+  "name": "Vendha Velichenna",
+  "slug": "vendha-velichenna-pure-virgin-coconut-oil-hot-pressed",
+  "category": "Coconut Oil",
+  "imageFront": "/assets/coconut-hot-sourcing.webp",
+  "imageBack": "/assets/coconut-hot-sourcing.webp",
+  "imageBg": "/assets/coconut-hot.webp",
+  "description": "**Vanya Vendha Velichenna** is a traditionally hot-processed virgin coconut oil prepared from fresh coconut milk. The coconut milk is heated using a carefully controlled method until its moisture gradually evaporates and the oil naturally separates. This traditional process gives the finished oil its characteristic warm coconut aroma, natural colour and distinctive flavour.\n\nVendha Velichenna is also commonly known as Ventha Velichenna or Urukku Velichenna. These names refer to the traditional method of preparing coconut oil using heat. The spelling and name may vary between regions, but the product is recognised by its coconut-milk preparation and characteristic hot-processed aroma.\n\nVanya prepares Vendha Velichenna in controlled batches. Fresh coconut milk is handled carefully during preparation, the separated oil is filtered, and the finished product is packed hygienically in food-grade bottles. Batch-based preparation allows attention to be given to aroma, colour, clarity and overall product condition before packing.\n\nNatural differences in coconuts and production batches may cause reasonable variations in colour, aroma and flavour. Coconut oil may also become cloudy or solidify naturally at lower temperatures. These changes do not necessarily indicate a problem with the product.\n\nRetail pack sizes, current prices and ordering options are displayed in the product purchase section. Displayed retail prices include GST. Courier charges are additional and depend on the delivery location. Bulk supply is available, with quotations provided separately according to quantity, packaging requirements and destination.\n\nKeep the bottle tightly closed in a cool, dry place away from direct sunlight, moisture and strong odours. Refer to the current product label for the ingredient declaration, batch information, best-before guidance and product-specific usage directions.",
+  "shortDescriptionForHomePage": "Traditionally hot-processed virgin coconut oil prepared from fresh coconut milk, with a characteristic warm coconut aroma and distinctive traditional character.",
+  "shortDescription": "Vanya Vendha Velichenna is traditionally hot-processed virgin coconut oil prepared from fresh coconut milk and carefully filtered for its characteristic aroma, colour and traditional character.",
+  "descriptionSections": [
+    {
+      "title": "Fresh Coconut Milk",
+      "text": "Vendha Velichenna begins with fresh coconut milk. The coconut material is selected and prepared for a traditional hot-process method, with attention given to freshness, condition and suitability for the finished oil.",
+      "image": "/assets/coconut-hot-sourcing.webp"
     },
-    "faqs": [
-      {
-        "question": "What makes Vanya Vendha Velichenna – Pure Virgin Coconut Oil (Hot Pressed) distinctive?",
-        "answer": "It is selected for a distinct roasted coconut aroma created by the traditional hot-process style. The product is handled in batches and packed with attention to flavour, condition and freshness."
-      },
-      {
-        "question": "How can I use Vendha Velichenna – Pure Virgin Coconut Oil (Hot Pressed)?",
-        "answer": "It is suitable for traditional household applications and other uses stated on the product label. Begin with the amount required by your recipe and adjust according to taste."
-      },
-      {
-        "question": "Does Vendha Velichenna – Pure Virgin Coconut Oil (Hot Pressed) contain preservatives or artificial colours?",
-        "answer": "Please refer to the current ingredient declaration and product label for the exact formulation of the batch you are purchasing. You can also contact Vanya Eco Products for confirmation before ordering."
-      },
-      {
-        "question": "How should I store Vendha Velichenna – Pure Virgin Coconut Oil (Hot Pressed)?",
-        "answer": "Keep the pack properly closed in a cool, dry place away from direct sunlight, moisture and strong odours. Always use a clean, dry utensil and follow any additional storage directions printed on the pack."
-      }
-    ]
-  }
+    {
+      "title": "Traditional Hot Process",
+      "text": "The coconut milk is heated using a carefully controlled method until the moisture evaporates and the oil naturally separates. The separated oil is then filtered and packed hygienically in food-grade bottles.",
+      "image": "/assets/coconut-hot-processing.webp"
+    },
+    {
+      "title": "Characteristic Aroma",
+      "text": "The hot-process preparation gives Vendha Velichenna its warm coconut aroma, natural colour and distinctive traditional character. Reasonable variations may occur between batches because coconut is an agricultural ingredient.",
+      "image": "/assets/coconut-hot-benefits.webp"
+    }
+  ],
+  "sourcing": {
+    "farm": "Fresh coconuts selected through trusted suppliers",
+    "type": "Traditionally hot-processed from fresh coconut milk",
+    "harvestSeason": "Prepared in controlled batches according to coconut availability"
+  },
+  "faqs": [
+    {
+      "question": "What is Vendha Velichenna?",
+      "answer": "Vendha Velichenna is a traditional hot-processed virgin coconut oil. It is prepared by heating fresh coconut milk under controlled conditions until the moisture evaporates and the oil naturally separates."
+    },
+    {
+      "question": "Is Vendha Velichenna the same as Ventha Velichenna or Urukku Velichenna?",
+      "answer": "Vendha Velichenna, Ventha Velichenna and Urukku Velichenna are names commonly used for this traditional hot-processed coconut oil preparation. Names and spellings may vary between regions."
+    },
+    {
+      "question": "How is Vendha Velichenna different from cold-pressed virgin coconut oil?",
+      "answer": "Cold-pressed virgin coconut oil is extracted with minimal heat. Vendha Velichenna is prepared using a controlled hot-process method, giving it a deeper coconut aroma, characteristic colour and a different sensory profile."
+    },
+    {
+      "question": "What ingredients are used in Vanya Vendha Velichenna?",
+      "answer": "Vanya Vendha Velichenna is prepared from fresh coconut milk. Please refer to the current bottle label for the complete ingredient declaration and batch-specific information."
+    },
+    {
+      "question": "What retail pack sizes and prices are available?",
+      "answer": "The currently available retail pack sizes and prices are displayed in the product purchase section above. Displayed retail prices include GST. Courier charges are additional and depend on the delivery location."
+    },
+    {
+      "question": "Is Vendha Velichenna available for bulk supply?",
+      "answer": "Yes. Bulk supply is available for business, retail, distribution and export enquiries. Bulk prices are quoted separately according to quantity, packaging requirements, destination and current production conditions."
+    },
+    {
+      "question": "Why can the colour or aroma vary between batches?",
+      "answer": "Coconut is an agricultural ingredient, so reasonable natural variations can occur between batches. Coconut variety, maturity and processing conditions can influence the finished oil's colour, aroma and flavour."
+    },
+    {
+      "question": "Why does coconut oil become cloudy or solidify?",
+      "answer": "Coconut oil can naturally become cloudy or solidify at lower temperatures. This physical change does not necessarily indicate a problem with the product."
+    },
+    {
+      "question": "How should I store Vendha Velichenna?",
+      "answer": "Keep the bottle tightly closed in a cool, dry place away from direct sunlight, moisture and strong odours. Follow any additional storage instructions printed on the current product label."
+    },
+    {
+      "question": "How can I order Vanya Vendha Velichenna?",
+      "answer": "Select the available retail pack in the product purchase section and use the WhatsApp ordering button. For larger quantities, use the separate bulk enquiry option to request availability and a quotation."
+    }
+  ]
+}
 ]

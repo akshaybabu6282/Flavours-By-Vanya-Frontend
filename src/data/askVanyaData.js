@@ -635,7 +635,7 @@ export const askVanyaNodes = {
   oilTraditional: {
     eyebrow: 'Traditional preparation',
     message:
-      'Vendha Velichenna is Vanya’s traditionally hot-processed virgin coconut oil. Explore its page for the preparation story, suggested uses and storage guidance.',
+      'Vanya Vendha Velichenna is traditionally hot-processed virgin coconut oil prepared from fresh coconut milk. It is also commonly known as Ventha Velichenna or Urukku Velichenna. Explore the product page to understand its preparation, characteristic aroma, storage guidance and current ordering options.',
     choices: [
       {
         label: 'View Vendha Velichenna',
@@ -680,7 +680,7 @@ export const askVanyaNodes = {
   oilDifference: {
     eyebrow: 'Understanding the collection',
     message:
-      'Pure Coconut Oil is positioned for regular household use. Virgin Coconut Oil is cold-pressed. Vendha Velichenna is traditionally hot-processed. The best choice depends on your intended use and preferred preparation method.',
+      'Pure Coconut Oil is positioned for regular household use. Virgin Coconut Oil is prepared using a cold-pressed method. Vendha Velichenna is prepared from fresh coconut milk using a traditional hot-process method. Each oil has a different preparation style, aroma and character, so the suitable choice depends on your intended use and personal preference.',
     choices: [
       {
         label: 'Help me choose',

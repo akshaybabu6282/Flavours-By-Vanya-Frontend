@@ -8,9 +8,10 @@ const seoOverrides = {
   },
 
   'vendha-velichenna-pure-virgin-coconut-oil-hot-pressed': {
-    title: `Vendha Velichenna Virgin Coconut Oil | ${SITE_NAME}`,
+    title:
+      'Vendha Velichenna | Hot-Processed Virgin Coconut Oil',
     description:
-      'Discover traditionally prepared Vendha Velichenna from Vanya Eco Products, made from coconut milk for its characteristic aroma and flavour.',
+      'Explore Vanya Vendha Velichenna, traditionally hot-processed virgin coconut oil prepared from fresh coconut milk. View current pack and ordering details.',
   },
 }
 
@@ -37,21 +38,33 @@ function cleanText(value = '') {
     .trim()
 }
 
-function shortenText(value, maximumLength = 155) {
+function shortenText(
+  value,
+  maximumLength = 155
+) {
   const text = cleanText(value)
 
   if (text.length <= maximumLength) {
     return text
   }
 
-  const shortened = text.slice(0, maximumLength + 1)
-  const lastSpace = shortened.lastIndexOf(' ')
+  const shortened = text.slice(
+    0,
+    maximumLength + 1
+  )
 
-  return `${shortened.slice(0, lastSpace).replace(/[.,;:!?]+$/, '')}.`
+  const lastSpace =
+    shortened.lastIndexOf(' ')
+
+  return `${shortened
+    .slice(0, lastSpace)
+    .replace(/[.,;:!?]+$/, '')}.`
 }
 
 function createProductTitle(product) {
-  if (wayanadProductSlugs.has(product.slug)) {
+  if (
+    wayanadProductSlugs.has(product.slug)
+  ) {
     return `${product.name} from Wayanad | ${SITE_NAME}`
   }
 
@@ -59,7 +72,10 @@ function createProductTitle(product) {
     return `${product.name} Masala | ${SITE_NAME}`
   }
 
-  if (product.category === 'Nuts & Honey') {
+  if (
+    product.category ===
+    'Nuts & Honey'
+  ) {
     return `${product.name} | Premium Nuts & Honey | ${SITE_NAME}`
   }
 
@@ -67,7 +83,10 @@ function createProductTitle(product) {
     return `${product.name} | Tea & Coffee | ${SITE_NAME}`
   }
 
-  if (product.category === 'Coconut Oil') {
+  if (
+    product.category ===
+    'Coconut Oil'
+  ) {
     return `${product.name} | Kerala Coconut Oil | ${SITE_NAME}`
   }
 
@@ -81,9 +100,12 @@ function createProductDescription(product) {
     product.description ||
     `Learn more about ${product.name} from Vanya Eco Products.`
 
-  const firstParagraph = cleanText(sourceText).split(/\n\n/)[0]
+  const firstParagraph = cleanText(
+    sourceText
+  ).split(/\n\n/)[0]
 
-  const description = `${firstParagraph} Available directly from Vanya Eco Products.`
+  const description =
+    `${firstParagraph} Available directly from Vanya Eco Products.`
 
   return shortenText(description)
 }
@@ -97,7 +119,8 @@ export function productSeo(product) {
     }
   }
 
-  const override = seoOverrides[product.slug]
+  const override =
+    seoOverrides[product.slug]
 
   if (override) {
     return override
@@ -105,6 +128,7 @@ export function productSeo(product) {
 
   return {
     title: createProductTitle(product),
-    description: createProductDescription(product),
+    description:
+      createProductDescription(product),
   }
 }

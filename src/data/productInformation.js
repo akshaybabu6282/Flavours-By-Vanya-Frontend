@@ -818,26 +818,30 @@ export const productInformation = {
         'Contains coconut. Customers with coconut sensitivity should check the current pack label.',
     }),
 
-  'vendha-velichenna-pure-virgin-coconut-oil-hot-pressed':
+    'vendha-velichenna-pure-virgin-coconut-oil-hot-pressed':
     createInformation({
-      ingredients: ['Coconut oil'],
+      ingredients: [
+        'Fresh coconut milk',
+      ],
       ingredientNote:
-        'Prepared using Vanya’s traditional hot-process method.',
+        'Prepared from fresh coconut milk using Vanya’s controlled traditional hot-process method. Refer to the current bottle label for the confirmed ingredient declaration and batch-specific information.',
       usageInfo:
-        'Suitable for traditional household applications and uses stated on the current product label.',
+        'Vendha Velichenna is suitable for traditional household applications and uses stated on the current product label. Its warm coconut aroma and hot-processed character distinguish it from cold-pressed virgin coconut oil.',
       benefits: [
-        'Offers a distinctive roasted-coconut aroma',
-        'Prepared using a traditional hot-process style',
-        'Suitable for uses stated on the current pack',
+        'Prepared from fresh coconut milk',
+        'Traditionally hot-processed in controlled batches',
+        'Carefully filtered and hygienically packed',
       ],
       howToUse: [
-        'Use only for purposes stated on the pack label.',
-        'Take the required quantity using clean, dry utensils.',
-        'For external use, patch-test first and stop if irritation occurs.',
+        'Check the current bottle label for product-specific usage directions.',
+        'Take the required quantity using a clean and dry utensil.',
+        'Close the bottle tightly immediately after use.',
+        'For external use, patch-test a small area first and discontinue use if irritation occurs.',
       ],
-      storage: oilStorage,
+      storage:
+        'Keep the bottle tightly closed in a cool, dry place away from direct sunlight, moisture and strong odours. Coconut oil may naturally become cloudy or solidify at lower temperatures.',
       allergenInfo:
-        'Contains coconut. For babies, children, sensitive skin or therapeutic use, follow professional advice and pack directions.',
+        'Contains coconut. Customers with a coconut allergy or sensitivity should avoid the product or seek appropriate professional advice. For babies, children, sensitive skin or therapeutic use, follow the current pack directions and professional advice.',
     }),
 }
 

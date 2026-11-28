@@ -5,37 +5,87 @@ import {
   SALE_MODES,
 } from '../data/pricing'
 
+const SITE_URL =
+  'https://www.vanyaecoproducts.in'
+
+const categoryDetails = {
+  Masala: {
+    name: 'Masalas',
+    path: '/#masalas',
+  },
+
+  'Raw Spice': {
+    name: 'Spices',
+    path: '/#raw-spices',
+  },
+
+  Beverage: {
+    name: 'Tea & Coffee',
+    path: '/#beverages',
+  },
+
+  'Nuts & Honey': {
+    name: 'Nuts & Honey',
+    path: '/#nutsHoney',
+  },
+
+  'Coconut Oil': {
+    name: 'Coconut Oils',
+    path: '/#coconut-oil',
+  },
+}
+
+const productAlternateNames = {
+  'vendha-velichenna-pure-virgin-coconut-oil-hot-pressed':
+    [
+      'Ventha Velichenna',
+      'Urukku Velichenna',
+      'Hot-Processed Virgin Coconut Oil',
+    ],
+}
+
+function createAbsoluteImageUrl(image) {
+  if (!image) {
+    return `${SITE_URL}/assets/og-image.png`
+  }
+
+  if (/^https?:\/\//i.test(image)) {
+    return image
+  }
+
+  return `${SITE_URL}${
+    image.startsWith('/')
+      ? image
+      : `/${image}`
+  }`
+}
+
 export default function ProductStructuredData({
   product,
 }) {
   if (!product) return null
 
-  const pricing =
-    getProductPricing(
-      product.slug
-    )
+  const pricing = getProductPricing(
+    product.slug
+  )
 
   const productUrl =
-    `https://www.vanyaecoproducts.in/product/${product.slug}`
+    `${SITE_URL}/product/${product.slug}`
 
-  const imagePath =
-    product.imageBg ||
-    product.imageFront
+  const category =
+    categoryDetails[product.category] || {
+      name: product.category,
+      path: '/',
+    }
 
-  const productImage =
-    /^https?:\/\//i.test(
-      imagePath
-    )
-      ? imagePath
-      : `https://www.vanyaecoproducts.in${
-          imagePath.startsWith('/')
-            ? imagePath
-            : `/${imagePath}`
-        }`
+      const alternateNames =
+    productAlternateNames[
+      product.slug
+    ]
 
   const offers =
     pricing?.saleMode ===
-    SALE_MODES.RETAIL_AND_BULK
+      SALE_MODES.RETAIL_AND_BULK
       ? pricing.variants.map(
           (variant) => ({
             '@type': 'Offer',
@@ -43,8 +93,7 @@ export default function ProductStructuredData({
             name:
               `${product.name} ${variant.label}`,
             url: productUrl,
-            price:
-              variant.amount,
+            price: variant.amount,
             priceCurrency:
               variant.currency,
             availability:
@@ -52,34 +101,64 @@ export default function ProductStructuredData({
             itemCondition:
               'https://schema.org/NewCondition',
             seller: {
-              '@type':
-                'Organization',
-              name:
-                'Vanya Eco Products',
+              '@type': 'Organization',
+              name: 'Vanya Eco Products',
             },
           })
         )
       : undefined
 
-  const productSchema = {
-    '@context':
-      'https://schema.org',
+    const productSchema = {
+    '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
-    image: productImage,
+    ...(alternateNames?.length
+      ? {
+          alternateName:
+            alternateNames,
+        }
+      : {}),
+    image: createAbsoluteImageUrl(
+      product.imageBg ||
+        product.imageFront
+    ),
     description:
       product.shortDescription,
     brand: {
       '@type': 'Brand',
-      name:
-        'Vanya Eco Products',
+      name: 'Vanya Eco Products',
     },
-    category:
-      product.category,
+    category: product.category,
     url: productUrl,
     ...(offers?.length
       ? { offers }
       : {}),
+  }
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: `${SITE_URL}/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: category.name,
+        item:
+          `${SITE_URL}${category.path}`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: product.name,
+        item: productUrl,
+      },
+    ],
   }
 
   const faqSchema =
@@ -91,15 +170,11 @@ export default function ProductStructuredData({
           mainEntity:
             product.faqs.map(
               (faq) => ({
-                '@type':
-                  'Question',
-                name:
-                  faq.question,
+                '@type': 'Question',
+                name: faq.question,
                 acceptedAnswer: {
-                  '@type':
-                    'Answer',
-                  text:
-                    faq.answer,
+                  '@type': 'Answer',
+                  text: faq.answer,
                 },
               })
             ),
@@ -108,21 +183,19 @@ export default function ProductStructuredData({
 
   return (
     <>
-      <script
-        type="application/ld+json"
-      >
+      <script type="application/ld+json">
+        {JSON.stringify(productSchema)}
+      </script>
+
+      <script type="application/ld+json">
         {JSON.stringify(
-          productSchema
+          breadcrumbSchema
         )}
       </script>
 
       {faqSchema && (
-        <script
-          type="application/ld+json"
-        >
-          {JSON.stringify(
-            faqSchema
-          )}
+        <script type="application/ld+json">
+          {JSON.stringify(faqSchema)}
         </script>
       )}
     </>
