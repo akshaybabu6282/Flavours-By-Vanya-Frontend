@@ -1,35 +1,26 @@
-const SITE_NAME = 'Vanya Eco Products'
+import {
+  getProductSeoEntry,
+} from '../data/productSeoCatalog.js'
 
-const seoOverrides = {
-  'forest-honey': {
-    title: `Forest Honey from Wayanad | ${SITE_NAME}`,
-    description:
-      'Discover natural Forest Honey from Vanya Eco Products, collected for its distinctive flavour, aroma and natural character.',
-  },
+const SITE_NAME =
+  'Vanya Eco Products'
 
-  'vendha-velichenna-pure-virgin-coconut-oil-hot-pressed': {
-    title:
-      'Vendha Velichenna | Hot-Processed Virgin Coconut Oil',
-    description:
-      'Explore Vanya Vendha Velichenna, traditionally hot-processed virgin coconut oil prepared from fresh coconut milk. View current pack and ordering details.',
-  },
-}
-
-const wayanadProductSlugs = new Set([
-  'turmeric-powder',
-  'chilli-powder',
-  'kashmiri-chilli-powder',
-  'pepper-powder',
-  'coriander-powder',
-  'raw-pepper',
-  'cardamom',
-  'malabar-tamarind',
-  'cloves',
-  'cinnamon',
-  'dry-ginger',
-  'wayanad-tea',
-  'wayanad-coffee',
-])
+const wayanadProductSlugs =
+  new Set([
+    'turmeric-powder',
+    'chilli-powder',
+    'kashmiri-chilli-powder',
+    'pepper-powder',
+    'coriander-powder',
+    'raw-pepper',
+    'cardamom',
+    'malabar-tamarind',
+    'cloves',
+    'cinnamon',
+    'dry-ginger',
+    'wayanad-tea',
+    'wayanad-coffee',
+  ])
 
 function cleanText(value = '') {
   return String(value)
@@ -44,7 +35,9 @@ function shortenText(
 ) {
   const text = cleanText(value)
 
-  if (text.length <= maximumLength) {
+  if (
+    text.length <= maximumLength
+  ) {
     return text
   }
 
@@ -58,17 +51,26 @@ function shortenText(
 
   return `${shortened
     .slice(0, lastSpace)
-    .replace(/[.,;:!?]+$/, '')}.`
+    .replace(
+      /[.,;:!?]+$/,
+      ''
+    )}.`
 }
 
-function createProductTitle(product) {
+function createProductTitle(
+  product
+) {
   if (
-    wayanadProductSlugs.has(product.slug)
+    wayanadProductSlugs.has(
+      product.slug
+    )
   ) {
     return `${product.name} from Wayanad | ${SITE_NAME}`
   }
 
-  if (product.category === 'Masala') {
+  if (
+    product.category === 'Masala'
+  ) {
     return `${product.name} Masala | ${SITE_NAME}`
   }
 
@@ -79,7 +81,10 @@ function createProductTitle(product) {
     return `${product.name} | Premium Nuts & Honey | ${SITE_NAME}`
   }
 
-  if (product.category === 'Beverage') {
+  if (
+    product.category ===
+    'Beverage'
+  ) {
     return `${product.name} | Tea & Coffee | ${SITE_NAME}`
   }
 
@@ -93,16 +98,20 @@ function createProductTitle(product) {
   return `${product.name} | ${SITE_NAME}`
 }
 
-function createProductDescription(product) {
+function createProductDescription(
+  product
+) {
   const sourceText =
     product.shortDescription ||
-    product.shortDescriptionForHomePage ||
+    product
+      .shortDescriptionForHomePage ||
     product.description ||
     `Learn more about ${product.name} from Vanya Eco Products.`
 
-  const firstParagraph = cleanText(
-    sourceText
-  ).split(/\n\n/)[0]
+  const firstParagraph =
+    cleanText(sourceText).split(
+      /\n\n/
+    )[0]
 
   const description =
     `${firstParagraph} Available directly from Vanya Eco Products.`
@@ -110,7 +119,9 @@ function createProductDescription(product) {
   return shortenText(description)
 }
 
-export function productSeo(product) {
+export function productSeo(
+  product
+) {
   if (!product) {
     return {
       title: SITE_NAME,
@@ -120,15 +131,22 @@ export function productSeo(product) {
   }
 
   const override =
-    seoOverrides[product.slug]
+    getProductSeoEntry(
+      product.slug
+    )
 
   if (override) {
     return override
   }
 
   return {
-    title: createProductTitle(product),
+    title:
+      createProductTitle(
+        product
+      ),
     description:
-      createProductDescription(product),
+      createProductDescription(
+        product
+      ),
   }
 }

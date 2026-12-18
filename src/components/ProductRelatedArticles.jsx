@@ -5,16 +5,33 @@ import {
   BookOpen,
 } from 'lucide-react'
 
-import { Link } from 'react-router-dom'
+import {
+  Link,
+} from 'react-router-dom'
 
-import { blogs } from '../data/blogs'
+import {
+  blogs,
+} from '../data/blogs'
 
-const relatedArticleSlugs = {
-  'vendha-velichenna-pure-virgin-coconut-oil-hot-pressed':
-    [
-      'what-is-vendha-velichenna-traditional-kerala-coconut-oil',
-      'cold-pressed-coconut-oil-vs-vendha-velichenna',
-    ],
+import {
+  getProductRelatedArticleSlugs,
+} from '../data/productSeoCatalog'
+
+const categoryDescriptions = {
+  Masala:
+    'Learn how freshness, storage and careful spice blending influence aroma, flavour and everyday cooking.',
+
+  'Raw Spice':
+    'Learn about sourcing, storage, natural characteristics and practical ways to understand this spice.',
+
+  'Nuts & Honey':
+    'Explore useful guidance about natural characteristics, sourcing and product selection.',
+
+  Beverage:
+    'Explore useful guidance about ingredients, flavour and the products connected with this blend.',
+
+  'Coconut Oil':
+    'Understand preparation methods, product character and the differences between coconut oil styles.',
 }
 
 export default function ProductRelatedArticles({
@@ -23,20 +40,31 @@ export default function ProductRelatedArticles({
   if (!product) return null
 
   const selectedSlugs =
-    relatedArticleSlugs[product.slug] || []
+    getProductRelatedArticleSlugs(
+      product.slug
+    )
 
   const relatedArticles =
     selectedSlugs
       .map((slug) =>
         blogs.find(
-          (blog) => blog.slug === slug
+          (blog) =>
+            blog.slug === slug
         )
       )
       .filter(Boolean)
 
-  if (relatedArticles.length === 0) {
+  if (
+    relatedArticles.length === 0
+  ) {
     return null
   }
+
+  const sectionDescription =
+    categoryDescriptions[
+      product.category
+    ] ||
+    'Explore useful guidance related to this product, its character and practical use.'
 
   return (
     <section
@@ -81,10 +109,7 @@ export default function ProductRelatedArticles({
                 '"Roboto", sans-serif',
             }}
           >
-            Understand the preparation method,
-            product character and differences
-            between traditional and cold-pressed
-            coconut oils.
+            {sectionDescription}
           </p>
         </div>
 
@@ -101,7 +126,9 @@ export default function ProductRelatedArticles({
                 >
                   <div className="relative h-56 overflow-hidden">
                     <img
-                      src={article.image}
+                      src={
+                        article.image
+                      }
                       alt=""
                       loading="lazy"
                       decoding="async"
@@ -109,7 +136,9 @@ export default function ProductRelatedArticles({
                     />
 
                     <span className="absolute left-4 top-4 rounded-full bg-[#173722]/90 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm">
-                      {article.category}
+                      {
+                        article.category
+                      }
                     </span>
                   </div>
 
@@ -121,7 +150,9 @@ export default function ProductRelatedArticles({
                           '"Raleway", sans-serif',
                       }}
                     >
-                      {article.title}
+                      {
+                        article.title
+                      }
                     </h3>
 
                     <p
@@ -131,7 +162,9 @@ export default function ProductRelatedArticles({
                           '"Roboto", sans-serif',
                       }}
                     >
-                      {article.excerpt}
+                      {
+                        article.excerpt
+                      }
                     </p>
 
                     <span

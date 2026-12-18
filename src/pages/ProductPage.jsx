@@ -34,6 +34,7 @@ import WhatsAppFloating from '../components/WhatsAppFloating'
 import { products } from '../data/products'
 import { getProductInformation } from '../data/productInformation'
 import { getProductPricing } from '../data/pricing'
+import { getProductFaqs } from '../utils/productFaqs'
 import { productSeo } from '../utils/productSeo'
 
 import NotFoundPage from './NotFoundPage'
@@ -90,6 +91,11 @@ export default function ProductPage() {
 
   const pricing = getProductPricing(
     product.slug
+  )
+
+  const faqs = getProductFaqs(
+    product,
+    pricing
   )
 
   const seo = productSeo(product)
@@ -367,7 +373,8 @@ Thank you.`
                   fontFamily: '"Roboto", sans-serif',
                 }}
               >
-                {product.shortDescription ||
+                {seo.description ||
+                  product.shortDescription ||
                   `Discover ${product.name} from Vanya Eco Products.`}
               </p>
 
@@ -636,8 +643,8 @@ Thank you.`
         />
       )}
 
-      <ProductFAQ faqs={product.faqs} />
-
+      <ProductFAQ faqs={faqs} />
+      
       <ProductRelatedArticles
         product={product}
       />

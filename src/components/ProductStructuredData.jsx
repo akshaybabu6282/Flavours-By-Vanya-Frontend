@@ -5,6 +5,14 @@ import {
   SALE_MODES,
 } from '../data/pricing'
 
+import {
+  getProductAlternateNames,
+} from '../data/productSeoCatalog'
+
+import {
+  getProductFaqs,
+} from '../utils/productFaqs'
+
 const SITE_URL =
   'https://www.vanyaecoproducts.in'
 
@@ -35,21 +43,16 @@ const categoryDetails = {
   },
 }
 
-const productAlternateNames = {
-  'vendha-velichenna-pure-virgin-coconut-oil-hot-pressed':
-    [
-      'Ventha Velichenna',
-      'Urukku Velichenna',
-      'Hot-Processed Virgin Coconut Oil',
-    ],
-}
-
-function createAbsoluteImageUrl(image) {
+function createAbsoluteImageUrl(
+  image
+) {
   if (!image) {
     return `${SITE_URL}/assets/og-image.png`
   }
 
-  if (/^https?:\/\//i.test(image)) {
+  if (
+    /^https?:\/\//i.test(image)
+  ) {
     return image
   }
 
@@ -65,27 +68,35 @@ export default function ProductStructuredData({
 }) {
   if (!product) return null
 
-  const pricing = getProductPricing(
-    product.slug
-  )
+  const pricing =
+    getProductPricing(
+      product.slug
+    )
 
   const productUrl =
     `${SITE_URL}/product/${product.slug}`
 
   const category =
-    categoryDetails[product.category] || {
+    categoryDetails[
+      product.category
+    ] || {
       name: product.category,
       path: '/',
     }
 
-      const alternateNames =
-    productAlternateNames[
+  const alternateNames =
+    getProductAlternateNames(
       product.slug
-    ]
+    )
+
+  const faqs = getProductFaqs(
+    product,
+    pricing
+  )
 
   const offers =
     pricing?.saleMode ===
-      SALE_MODES.RETAIL_AND_BULK
+    SALE_MODES.RETAIL_AND_BULK
       ? pricing.variants.map(
           (variant) => ({
             '@type': 'Offer',
@@ -101,43 +112,55 @@ export default function ProductStructuredData({
             itemCondition:
               'https://schema.org/NewCondition',
             seller: {
-              '@type': 'Organization',
-              name: 'Vanya Eco Products',
+              '@type':
+                'Organization',
+              name:
+                'Vanya Eco Products',
             },
           })
         )
       : undefined
 
-    const productSchema = {
-    '@context': 'https://schema.org',
+  const productSchema = {
+    '@context':
+      'https://schema.org',
     '@type': 'Product',
     name: product.name,
-    ...(alternateNames?.length
+
+    ...(alternateNames.length
       ? {
           alternateName:
             alternateNames,
         }
       : {}),
-    image: createAbsoluteImageUrl(
-      product.imageBg ||
-        product.imageFront
-    ),
+
+    image:
+      createAbsoluteImageUrl(
+        product.imageBg ||
+          product.imageFront
+      ),
+
     description:
       product.shortDescription,
+
     brand: {
       '@type': 'Brand',
       name: 'Vanya Eco Products',
     },
+
     category: product.category,
     url: productUrl,
+
     ...(offers?.length
       ? { offers }
       : {}),
   }
 
   const breadcrumbSchema = {
-    '@context': 'https://schema.org',
+    '@context':
+      'https://schema.org',
     '@type': 'BreadcrumbList',
+
     itemListElement: [
       {
         '@type': 'ListItem',
@@ -145,6 +168,7 @@ export default function ProductStructuredData({
         name: 'Home',
         item: `${SITE_URL}/`,
       },
+
       {
         '@type': 'ListItem',
         position: 2,
@@ -152,6 +176,7 @@ export default function ProductStructuredData({
         item:
           `${SITE_URL}${category.path}`,
       },
+
       {
         '@type': 'ListItem',
         position: 3,
@@ -162,19 +187,26 @@ export default function ProductStructuredData({
   }
 
   const faqSchema =
-    product.faqs?.length
+    faqs.length
       ? {
           '@context':
             'https://schema.org',
           '@type': 'FAQPage',
+
           mainEntity:
-            product.faqs.map(
+            faqs.map(
               (faq) => ({
-                '@type': 'Question',
-                name: faq.question,
+                '@type':
+                  'Question',
+
+                name:
+                  faq.question,
+
                 acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: faq.answer,
+                  '@type':
+                    'Answer',
+                  text:
+                    faq.answer,
                 },
               })
             ),
@@ -183,19 +215,29 @@ export default function ProductStructuredData({
 
   return (
     <>
-      <script type="application/ld+json">
-        {JSON.stringify(productSchema)}
+      <script
+        type="application/ld+json"
+      >
+        {JSON.stringify(
+          productSchema
+        )}
       </script>
 
-      <script type="application/ld+json">
+      <script
+        type="application/ld+json"
+      >
         {JSON.stringify(
           breadcrumbSchema
         )}
       </script>
 
       {faqSchema && (
-        <script type="application/ld+json">
-          {JSON.stringify(faqSchema)}
+        <script
+          type="application/ld+json"
+        >
+          {JSON.stringify(
+            faqSchema
+          )}
         </script>
       )}
     </>
